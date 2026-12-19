@@ -1,0 +1,27 @@
+﻿원본에서 읽은 함수: alive, _ask_takes_host, _book_lang
+
+[1] alive(port) — 소켓 연결만 본다
+  띄운 포트  54241 → up     0.8 ms
+  닫힌 포트  54242 → down  1010.7 ms
+  응답 없는 주소(timeout=0.5) → down   515.0 ms
+
+[2] /status 본문 예: {"8810": true, "8660": false, "8870": true}
+  원값 : T F F T F F F F
+  화면 : on on on on on on off off
+
+[3] 선택 기능 불러오기
+  없는 모듈 →  None (그 기능만 꺼지고 나머지는 계속)
+
+[4] _ask_takes_host()
+  옛 ask 에 host= 를 넘기면: TypeError - ask() got an unexpected keyword argument 'host'
+  옛 판   → takes_host = False | 캐시: {'askapi_demo.py': False}
+  같은 파일로 5번 더 물으면 signature 다시 본 횟수 = 0
+  새 판   → takes_host = True | signature 다시 본 횟수 = 1
+
+[5] _book_lang()
+  /book/?lang=es   Accept-Language=''                           → en
+  /book/           Accept-Language='fr,de'                      → ko
+  /book/           Accept-Language='es-MX,es;q=0.9,en;q=0.8'    → en
+  /book/           Accept-Language='en;q=0.1, ko;q=0.9'         → en
+  /book/           Accept-Language='en;q=0, ko;q=0.5'           → ko
+  /book/?lang=ko   Accept-Language='en'                         → ko
