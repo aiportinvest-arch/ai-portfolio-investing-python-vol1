@@ -1,14 +1,16 @@
-import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
 """10장 실험 — HAR·HMM 변동성 판단을 합성 GARCH 자료로 다시 돌려 본다 (QLIKE, Sharpe, 회전율, 위성 기본값).
 
 8660 연구 스크립트 research/candidates.py 의 har_forecast·hmm_filtered 와 8810 portal/alloc/plan.py 의
 default_share 를 읽기 전용으로 불러 쓴다. 저장소에는 아무것도 쓰지 않는다.
 """
+import os
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 import sys, time
 sys.dont_write_bytecode = True
 ROOT = _R + r""
-sys.path[:0] = [ROOT + r"\risk_on_off\research", ROOT + r"\portal\alloc"]
+sys.path[:0] = [ROOT + "/risk_on_off/research", ROOT + "/portal/alloc"]
 import numpy as np
 import pandas as pd
 import candidates as cd                     # har_forecast, hmm_filtered (원본)

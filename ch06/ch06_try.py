@@ -1,5 +1,7 @@
 import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 # ch06_try.py — 6장 실험 1: 히스테리시스, 예측 평균 대 계층 평균, 같은 상태의 ES95
 # 실제 rso 패키지의 함수를 읽기 전용으로 불러 합성 자료에 돌린다(저장소에 아무것도 쓰지 않는다).
 import sys

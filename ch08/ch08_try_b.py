@@ -1,5 +1,7 @@
 import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 # ch08_try_b.py - 8장 실험 2: 원본 signals.LIB·zscores, evaluate.ic_series·nw_t, combine.walk_forward 를
 # 그대로 실행해, 신호 22개 중 4개만 진짜인 합성 패널에서 prior/bayes/admit 가 무엇을 고르는지 본다.
 # 저장소에는 아무것도 쓰지 않는다. 합성 자료이며 실제 성과가 아니다.

@@ -1,5 +1,7 @@
 import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 # ch08_try_c.py - 8장 실험 3: 원본 shadow.official(집계 규칙)·fill_close·confidence_sequence·ab_table,
 # mt.strategy_digest 계산법, service.REPRO_ATOL 을 그대로 실행한다. 저장소에는 쓰지 않는다(파일 읽기만).
 import ast, hashlib, json, sys, types

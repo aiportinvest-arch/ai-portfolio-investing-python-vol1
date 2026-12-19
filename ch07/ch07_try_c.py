@@ -1,11 +1,13 @@
-import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
 """7장 실험 C: 게이트 문턱, 신뢰수열, 봉인 마감 (합성 자료 + 원본 함수).
 
 원본을 읽기 전용으로 불러 쓴다: pcw2.models.shadow.confidence_sequence, pcw2.data.calendar.fill_close.
 _gates 는 DB 와 등록부를 읽으므로 불러 쓰지 않고, 문턱만 service.py 663-715행 그대로 옮겼다.
 저장소에는 아무것도 쓰지 않는다.
 """
+import os
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, _R + r"/ai_portfolio_construction2")

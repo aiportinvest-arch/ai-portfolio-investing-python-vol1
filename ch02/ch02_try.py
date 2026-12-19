@@ -1,8 +1,10 @@
-import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
 """2장 실험: 합성 일간 자료에 8660 원본 함수(rule_weights, simulate, metrics, paired_bootstrap, verdict)를 그대로 돌린다.
 실제 시장 자료가 아니다. 원본 저장소에는 아무것도 쓰지 않는다(바이트코드 저장 끔).
 """
+import os
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 import ast, sys
 sys.dont_write_bytecode = True
 ROOT = _R + r"/risk_on_off"
@@ -12,7 +14,7 @@ from rso import backtest as bt, signals, stats as st
 from rso.config import BENCH_KEYS, RULES, GAMMA
 
 # 원본 pipeline.py 를 import 하지 않고(데이터 모듈까지 끌려온다) 두 함수의 소스만 읽어 실행한다.
-src = open(ROOT + r"\rso\pipeline.py", encoding="utf-8").read()
+src = open(ROOT + "/rso/pipeline.py", encoding="utf-8").read()
 ns = {"np": np, "pd": pd, "RULES": RULES}
 for node in ast.parse(src).body:
     if isinstance(node, ast.FunctionDef) and node.name in ("verdict", "_with_dates"):

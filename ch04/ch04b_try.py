@@ -32,7 +32,7 @@ for t in (1, 3, 6, 12, 24, 36, 60):
 
 print("\n== 2. 첫 달: 표준편차를 못 구하면 |차이| 를 대신 쓴다")
 cs1 = confidence_sequence(pd.Series([-0.0042]))
-print(f"차이 -0.42% 한 달 -> 구간 [{cs1.lo.iloc[0]:+.2%}, {cs1.hi.iloc[0]:+.2%}], 반지름 = |차이| × {(cs1.hi.iloc[0] - cs1["mean"].iloc[0]) / 0.0042:.2f}")
+print(f"차이 -0.42% 한 달 -> 구간 [{cs1.lo.iloc[0]:+.2%}, {cs1.hi.iloc[0]:+.2%}], 반지름 = |차이| × {(cs1.hi.iloc[0] - cs1['mean'].iloc[0]) / 0.0042:.2f}")
 
 print("\n== 3. 실력 0 전략을 60개월 동안 매달 들여다보기 (2,000번, 월 차이 ~ N(0, 2%))")
 rng = np.random.default_rng(20261218)

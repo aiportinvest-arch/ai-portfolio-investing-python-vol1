@@ -1,8 +1,10 @@
-import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
 """2장 실험 b: 체결 지연(exec_schedule), 빈칸을 예금으로 읽는 실수, 마지막 날 청산 과세, 정기예금 중도해지.
 합성 자료이며 원본 함수(rso.backtest, rso.signals, rso.stats)를 읽기 전용으로 import 해서 쓴다.
 """
+import os
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, _R + r"/risk_on_off")

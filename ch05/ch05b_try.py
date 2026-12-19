@@ -1,10 +1,12 @@
-import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
 """5장 실험 2 — 증거 단계 판정, 위기 한 해의 달러 헤지, 합성 30년, 동시 기록 (합성 숫자, 실제 성과 아님).
 
 stage_of() 는 portal/alloc/sources.py evidence() 의 판정 부분(8603·8650 경로)을 파일 읽기 없이 옮긴 것이다.
 save_plan() 은 portal/alloc/app.py 의 함수를 경로만 임시 폴더로 바꿔 옮긴 것이다.
 """
+import os
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 import json, os, sys, tempfile
 from pathlib import Path
 

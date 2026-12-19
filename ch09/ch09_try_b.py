@@ -1,9 +1,11 @@
-import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
 """9장 실험 2 — 가드레일 v1(guarded_weights), 상관만 수축하는 공분산(_lw_cov), 킬 게이트 판정 (합성 자료만).
 
 8501 원본 ml4t_core.guardrails·metrics 를 읽기 전용으로 불러 쓴다. 저장소에는 아무것도 쓰지 않는다.
 """
+import os
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, _R + r"/ml4t_portfolio_app")

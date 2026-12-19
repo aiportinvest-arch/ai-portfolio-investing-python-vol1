@@ -1,10 +1,12 @@
-import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
 """0장 실험: 포털(portal/portal.py)의 장치 네 가지를 원본 함수 그대로 떼어 와 시험한다.
 
 portal.py 를 import 하면 피드백·안내원·뉴스레터 모듈까지 함께 불려 오므로, 여기서는 ast 로
 alive · _ask_takes_host · Handler._book_lang 세 함수의 소스만 읽어 새 이름공간에서 실행한다(저장소에는 아무것도 쓰지 않는다).
 """
+import os
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 import ast, inspect, json, os, socket, sys, tempfile, threading, time, types, importlib
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path

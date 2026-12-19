@@ -1,10 +1,12 @@
-import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
 """1장 실험 b: 위험자산 위주(명세 v15)의 '무죄 추정 + 속도 비대칭'과 개선 규칙(추세+변동성)을 합성 일간 자료로 돌린다.
 
 목표 비중을 만드는 식은 rso/daily.py 의 asym_targets · improve_targets 와 같은 줄로 옮기고,
 목표를 실제 비중으로 바꾸는 run_asym · run_band 는 원본 함수를 그대로 불러 쓴다. 실제 사이트 자료가 아니다.
 """
+import os
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, _R + r"/risk_on_off")

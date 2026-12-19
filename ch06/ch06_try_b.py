@@ -1,5 +1,7 @@
 import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 # ch06_try_b.py — 6장 실험 2: 독립 위험통제(risk_override), 안전자산 위주 사다리(safe_first_detail),
 # 인하 폭 제한과 확인 횟수의 대가, sma10 변경 문턱 공식. 원본 rso 함수를 읽기 전용으로 부른다.
 import sys

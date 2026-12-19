@@ -1,14 +1,16 @@
-import os
-_R = os.environ.get("AIPORT_ROOT", ".")  # 앱 원본 소스가 있는 폴더(README 참조)
 """11장 실험 — 원자적 쓰기, 전진 원장 중복 방지, 봉인 마감·해시 사슬, 기록 배지 (모두 임시 폴더·합성 값).
 
 8660 rso/pipeline.record_forward 와 risk_on_off/ui/mktcal 을 읽기 전용으로 불러 쓴다.
 record_forward 의 원장 경로(FORWARD)는 실행 중에만 임시 파일로 바꿔 둔다. 저장소에는 아무것도 쓰지 않는다.
 """
+import os
+_R = os.environ.get("AIPORT_ROOT", ".")   # 앱 원본 소스가 있는 폴더 (README 참조)
+if not any(os.path.isdir(os.path.join(_R, d)) for d in ("risk_on_off", "portal", "ml4t_portfolio_app", "ai_portfolio_construction2", "ai_portfolio_construction_kr")):
+    raise SystemExit("앱 원본 소스 폴더를 환경 변수 AIPORT_ROOT 로 알려 주세요. 소스가 없으면 같은 폴더의 out/ 에서 실행 결과를 읽으세요.")
 import sys, os, json, hashlib, tempfile, datetime as dt
 sys.dont_write_bytecode = True
 ROOT = _R + r"/risk_on_off"
-sys.path[:0] = [ROOT, ROOT + r"\ui"]
+sys.path[:0] = [ROOT, ROOT + "/ui"]
 os.environ.setdefault("PYTEST_CURRENT_TEST", "ch11_try (no records)")
 from pathlib import Path
 import pandas as pd
